@@ -3,121 +3,480 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Put-to-Light — So sánh 3 concept UI/UX</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>Put-to-Light - UI/UX Mockup Board</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0b0e13; --surface: #12161e; --surface2: #181e29; --border: #242d3d;
-  --text: #e9eef7; --muted: #91a0b5; --subtle: #5b6981;
-  --amber: #ffb01f; --blue: #4d8df6; --green: #41bf58; --purple: #7c6cff;
+  --bg: #0b0e13;
+  --surface: #12161e;
+  --surface-2: #181e29;
+  --surface-3: #202838;
+  --border: #263142;
+  --text: #eef3fb;
+  --muted: #9aa8ba;
+  --subtle: #637086;
+  --amber: #ffb01f;
+  --blue: #4d8df6;
+  --green: #41bf58;
+  --red: #f0564a;
+  --purple: #7c6cff;
+  --shadow: 0 18px 48px rgba(0,0,0,.42);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: dark; }
 body {
-  background: radial-gradient(1000px 600px at 70% -10%, rgba(255,176,31,.06), transparent 55%), var(--bg);
-  color: var(--text); font-family: 'IBM Plex Sans Thai', sans-serif; min-height: 100vh;
-  display: flex; flex-direction: column; align-items: center; padding: 56px 24px;
+  min-height: 100vh;
+  background:
+    radial-gradient(920px 420px at 78% -8%, rgba(255,176,31,.08), transparent 58%),
+    radial-gradient(760px 360px at 12% -10%, rgba(77,141,246,.10), transparent 58%),
+    linear-gradient(180deg, #0b0e13 0%, #0d1118 58%, #090b10 100%);
+  color: var(--text);
+  font-family: 'IBM Plex Sans Thai', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
 .mono { font-family: 'IBM Plex Mono', monospace; }
-.kicker { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 3px; color: var(--amber); text-transform: uppercase; margin-bottom: 14px; }
-h1 { font-size: 32px; font-weight: 700; margin-bottom: 10px; text-align: center; }
-.sub { font-size: 14px; color: var(--muted); max-width: 640px; text-align: center; line-height: 1.6; margin-bottom: 44px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 340px)); gap: 18px; justify-content: center; width: 100%; max-width: 1140px; }
+.shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 54px; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 10px 0 28px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.02em; }
+.mark {
+  width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #ffb01f, #e08900);
+  box-shadow: 0 6px 18px rgba(255,176,31,.26);
+}
+.mark svg { width: 17px; height: 17px; }
+.nav { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.nav a {
+  height: 32px; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 0 12px; border: 1px solid var(--border); border-radius: 8px;
+  color: var(--muted); background: rgba(18,22,30,.68); font-size: 12.5px;
+}
+.nav a:hover { color: var(--text); border-color: #3b4659; background: var(--surface-2); }
+.hero {
+  display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(330px, .96fr);
+  gap: 22px; align-items: stretch; margin-bottom: 22px;
+}
+.hero-main {
+  border: 1px solid var(--border); border-radius: 16px; padding: 30px;
+  background: rgba(18,22,30,.76); box-shadow: var(--shadow);
+}
+.kicker {
+  font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2.6px;
+  color: var(--amber); text-transform: uppercase; margin-bottom: 12px;
+}
+h1 { font-size: clamp(30px, 4vw, 50px); line-height: 1.02; letter-spacing: -.045em; margin-bottom: 14px; }
+.lead { color: var(--muted); max-width: 680px; font-size: 15px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 0 15px; border-radius: 9px; font-weight: 700;
+  border: 1px solid transparent; transition: transform .15s, filter .15s, border-color .15s, background .15s;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary { background: var(--amber); color: #1b1303; }
+.btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+.btn-secondary:hover { border-color: #435069; background: var(--surface-3); }
+.metrics {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 24px;
+}
+.metric { border: 1px solid var(--border); border-radius: 10px; padding: 13px; background: rgba(11,14,19,.36); }
+.metric .v { font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 600; letter-spacing: -.03em; }
+.metric .k { color: var(--subtle); font-size: 11.5px; margin-top: 2px; }
+.demo-frame {
+  border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+  background: #0f1217; min-height: 390px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+}
+.demo-chrome {
+  height: 42px; border-bottom: 1px solid var(--border); display: flex; align-items: center;
+  justify-content: space-between; padding: 0 14px; color: var(--muted); font-size: 12px;
+}
+.dots { display: flex; gap: 6px; }
+.dots i { width: 9px; height: 9px; border-radius: 50%; background: #3a4352; }
+.demo-body { padding: 16px; display: grid; gap: 12px; flex: 1; }
+.batch-line {
+  display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center;
+  padding: 12px; border: 1px solid #283241; border-radius: 10px; background: #151a22;
+}
+.batch-code { font-family: 'IBM Plex Mono', monospace; font-size: 12.5px; font-weight: 600; }
+.batch-meta { color: var(--subtle); font-size: 11.5px; margin-top: 2px; }
+.pill {
+  display: inline-flex; align-items: center; gap: 7px; height: 25px; padding: 0 10px;
+  border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap;
+  border: 1px solid rgba(255,176,31,.26); color: #ffd891; background: rgba(255,176,31,.09);
+}
+.pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); }
+.mini-workspace { border: 1px solid #283241; border-radius: 12px; background: #121722; padding: 13px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 13px; }
+.step { min-height: 42px; border: 1px solid #283241; border-radius: 8px; padding: 8px; color: var(--subtle); font-size: 10.5px; }
+.step.on { color: var(--text); border-color: rgba(124,108,255,.48); background: rgba(124,108,255,.13); }
+.map { display: grid; grid-template-columns: 1.3fr .7fr; gap: 10px; }
+.rack { min-height: 150px; border: 1px solid #283241; border-radius: 10px; padding: 10px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.cell { border-radius: 5px; background: #202838; border: 1px solid #303a4c; }
+.cell.on { background: rgba(255,176,31,.22); border-color: var(--amber); box-shadow: 0 0 18px rgba(255,176,31,.45); }
+.scan {
+  border: 1px solid #283241; border-radius: 10px; padding: 12px; background: #171d28;
+  display: flex; flex-direction: column; justify-content: space-between; min-width: 0;
+}
+.scan .big { font-family: 'IBM Plex Mono', monospace; font-size: 24px; font-weight: 600; color: var(--amber); }
+.scan .hint { color: var(--muted); font-size: 12px; }
+.section { margin-top: 24px; }
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 13px; }
+.section h2 { font-size: 20px; letter-spacing: -.025em; }
+.section p { color: var(--muted); }
+.grid { display: grid; gap: 14px; }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
 .card {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px;
-  display: flex; flex-direction: column; gap: 12px; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+  background: rgba(18,22,30,.76); min-width: 0;
 }
-.card:hover { transform: translateY(-4px); border-color: var(--accent, var(--amber)); box-shadow: 0 16px 40px rgba(0,0,0,.45); }
-.tag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; font-weight: 600; padding: 4px 10px; border-radius: 6px; width: fit-content; }
-.card h2 { font-size: 19px; font-weight: 700; }
-.card p { font-size: 13px; color: var(--muted); line-height: 1.6; flex: 1; }
-.fit { font-size: 11.5px; color: var(--subtle); padding-top: 10px; border-top: 1px dashed var(--border); }
+.card.interactive { transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.card.interactive:hover { transform: translateY(-3px); border-color: var(--accent, var(--amber)); box-shadow: 0 16px 38px rgba(0,0,0,.34); }
+.tag {
+  display: inline-flex; align-items: center; width: fit-content; height: 23px; padding: 0 9px;
+  border-radius: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px;
+  font-weight: 600; margin-bottom: 12px;
+}
+.card h3 { font-size: 17px; margin-bottom: 7px; letter-spacing: -.015em; }
+.card p { font-size: 13px; color: var(--muted); }
+.fit { border-top: 1px dashed var(--border); margin-top: 13px; padding-top: 11px; color: var(--subtle); font-size: 12px; }
 .fit b { color: var(--muted); }
-a.btn {
-  display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
-  padding: 12px; border-radius: 10px; font-size: 14px; font-weight: 600; color: #0b0e13;
-  background: var(--accent, var(--amber)); transition: filter .15s;
+.concept-btn {
+  margin-top: 14px; display: flex; align-items: center; justify-content: center; min-height: 38px;
+  border-radius: 9px; background: var(--accent, var(--amber)); color: #0b0e13; font-weight: 700;
 }
-a.btn:hover { filter: brightness(1.12); }
-.preview { height: 110px; border-radius: 10px; border: 1px solid var(--border); position: relative; overflow: hidden; flex-shrink: 0; }
-.foot { margin-top: 46px; font-size: 12px; color: var(--subtle); text-align: center; line-height: 1.8; }
-.foot a { color: var(--blue); text-decoration: none; }
-/* mini-mockup từng concept (CSS thuần — gợi hình bố cục) */
+.preview { height: 118px; border-radius: 10px; border: 1px solid var(--border); position: relative; overflow: hidden; margin-bottom: 14px; }
 .pv-mc { background: #07080b; }
-.pv-mc .map { position: absolute; inset: 18px 70px 18px 70px; border: 1px solid #2a3344; border-radius: 6px; background: repeating-linear-gradient(0deg, transparent 0 7px, rgba(255,255,255,.025) 7px 8px); }
+.pv-mc .mapbox { position: absolute; inset: 18px 70px; border: 1px solid #2a3344; border-radius: 6px; background: repeating-linear-gradient(0deg, transparent 0 7px, rgba(255,255,255,.025) 7px 8px); }
 .pv-mc .led { position: absolute; width: 9px; height: 9px; border-radius: 2px; background: var(--amber); box-shadow: 0 0 10px var(--amber); }
-.pv-mc .hud { position: absolute; background: rgba(20,25,34,.85); border: 1px solid #2a3344; border-radius: 4px; }
-.pv-wz { background: #faf7f2; }
-.pv-wz .bar { position: absolute; top: 14px; left: 24px; right: 24px; height: 4px; border-radius: 2px; background: #e8e0d2; }
-.pv-wz .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 55%; background: #c87d0e; border-radius: 2px; }
-.pv-wz .ttl { position: absolute; top: 30px; left: 24px; right: 24px; height: 13px; border-radius: 3px; background: #2a241c; }
+.pv-mc .hud { position: absolute; background: rgba(20,25,34,.86); border: 1px solid #2a3344; border-radius: 4px; }
+.pv-wz { background: #f8f3eb; }
+.pv-wz .bar { position: absolute; top: 14px; left: 24px; right: 24px; height: 4px; border-radius: 2px; background: #e8dece; }
+.pv-wz .bar i { display: block; width: 58%; height: 100%; background: #c87d0e; border-radius: 2px; }
+.pv-wz .ttl { position: absolute; top: 31px; left: 24px; width: 54%; height: 13px; border-radius: 3px; background: #2a241c; }
 .pv-wz .cell { position: absolute; bottom: 22px; width: 38px; height: 40px; border-radius: 6px; background: #fff; border: 2px solid #eadfca; }
 .pv-wz .cell.on { border-color: #c87d0e; background: #fdf3e0; }
 .pv-bh { background: #0f1217; }
-.pv-bh .row { position: absolute; left: 18px; right: 18px; height: 16px; border-radius: 4px; background: #161b22; border: 1px solid #262d38; }
+.pv-bh .row { position: absolute; left: 18px; right: 18px; height: 17px; border-radius: 5px; background: #161b22; border: 1px solid #262d38; }
 .pv-bh .dot { position: absolute; left: 8px; top: 5px; width: 6px; height: 6px; border-radius: 50%; }
-.pv-cur { background: #0b0e13; }
-.pv-cur .side { position: absolute; left: 0; top: 0; bottom: 0; width: 38px; background: #12161e; border-right: 1px solid #242d3d; }
-.pv-cur .blk { position: absolute; border-radius: 4px; background: #181e29; border: 1px solid #242d3d; }
+.journey { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; counter-reset: journey; }
+.journey .card { position: relative; padding-top: 42px; }
+.journey .card::before {
+  counter-increment: journey; content: counter(journey);
+  position: absolute; top: 15px; left: 16px; width: 20px; height: 20px; border-radius: 6px;
+  display: grid; place-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 700;
+  background: rgba(77,141,246,.14); color: #9ec2ff; border: 1px solid rgba(77,141,246,.3);
+}
+.persona { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; }
+.avatar {
+  width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center;
+  font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 700;
+  background: var(--surface-3); border: 1px solid var(--border);
+}
+.checks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.check {
+  display: flex; gap: 10px; align-items: flex-start; padding: 13px;
+  border: 1px solid var(--border); border-radius: 11px; background: rgba(18,22,30,.6);
+}
+.check i {
+  width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(65,191,88,.15); color: var(--green); font-style: normal; font-size: 12px; flex: none;
+}
+.check b { display: block; font-size: 13px; margin-bottom: 2px; }
+.check span { display: block; color: var(--muted); font-size: 12px; }
+.decision {
+  display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center;
+  border: 1px solid rgba(255,176,31,.35); border-radius: 14px; padding: 18px;
+  background: linear-gradient(135deg, rgba(255,176,31,.12), rgba(124,108,255,.10));
+}
+.decision h2 { font-size: 19px; margin-bottom: 4px; }
+.decision p { color: var(--muted); max-width: 720px; }
+.talktrack { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.talk-item {
+  border: 1px solid var(--border); border-radius: 13px; padding: 15px;
+  background: rgba(18,22,30,.76); min-width: 0;
+}
+.talk-time {
+  display: inline-flex; align-items: center; height: 23px; padding: 0 8px; border-radius: 999px;
+  background: rgba(255,176,31,.12); color: var(--amber); font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px; font-weight: 600; margin-bottom: 10px;
+}
+.talk-item h3 { font-size: 14px; margin-bottom: 6px; }
+.talk-item p { color: var(--muted); font-size: 12px; }
+.foot { color: var(--subtle); font-size: 12px; text-align: center; margin-top: 34px; }
+@media (max-width: 960px) {
+  .hero, .grid-3, .grid-4, .journey, .checks, .decision, .talktrack { grid-template-columns: 1fr; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .shell { width: min(100% - 28px, 1180px); padding-top: 18px; }
+  .topbar { align-items: flex-start; flex-direction: column; }
+  .hero-main { padding: 22px; }
+  .metrics { grid-template-columns: 1fr; }
+  .map { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+}
 </style>
 </head>
 <body>
-  <div class="kicker">Put-to-Light · UI/UX Concepts</div>
-  <h1>3 hướng thiết kế — chọn một để hoàn thiện</h1>
-  <p class="sub">Cùng một hệ thống phân hàng theo đèn, cùng một quy trình (nhận dữ liệu → chốt kế hoạch → mở ca → quét &amp; bỏ hàng → biên bản) — ba cách thể hiện hoàn toàn khác nhau. Mỗi concept đều bấm thử được và có nút <b style="color:var(--text)">tự chạy demo</b>.</p>
-
-  <div class="grid">
-    <div class="card" style="--accent:#ffb01f">
-      <div class="preview pv-mc">
-        <div class="map"></div>
-        <div class="led" style="top:38px;left:108px"></div>
-        <div class="led" style="top:62px;left:158px;opacity:.7"></div>
-        <div class="led" style="top:50px;left:208px;opacity:.5"></div>
-        <div class="hud" style="top:8px;left:10px;right:10px;height:10px"></div>
-        <div class="hud" style="bottom:8px;left:10px;width:52px;height:30px"></div>
-        <div class="hud" style="bottom:8px;right:10px;width:52px;height:44px"></div>
-      </div>
-      <span class="tag" style="background:rgba(255,176,31,.14);color:var(--amber)">CONCEPT A</span>
-      <h2>Mission Control</h2>
-      <p>Sơ đồ kho toàn màn hình làm sân khấu, mọi chỉ số là panel HUD nổi — cảm giác phòng điều khiển nhà máy. Ấn tượng thị giác mạnh nhất.</p>
-      <div class="fit"><b>Hợp khi:</b> demo gây ấn tượng, màn hình lớn treo tường giám sát ca.</div>
-      <a class="btn" href="./mission-control.html">Mở concept A →</a>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"/></svg>
+      </span>
+      <span>Put-to-Light UI/UX</span>
     </div>
+    <nav class="nav" aria-label="Prototype links">
+      <a href="../index.html">Prototype chính</a>
+      <a href="./batch-hub.html">Batch Hub</a>
+      <a href="./mission-control.html">Mission Control</a>
+      <a href="./wizard.html">Wizard</a>
+    </nav>
+  </header>
 
-    <div class="card" style="--accent:#c87d0e">
-      <div class="preview pv-wz">
-        <div class="bar"><i></i></div>
-        <div class="ttl" style="width:55%"></div>
-        <div class="cell on" style="left:24px"></div>
-        <div class="cell on" style="left:70px"></div>
-        <div class="cell" style="left:116px"></div>
-        <div class="cell" style="left:162px"></div>
-        <div class="cell" style="left:208px"></div>
+  <main>
+    <section class="hero">
+      <div class="hero-main">
+        <div class="kicker">Mockup board · Kho HCM-01</div>
+        <h1>UI vận hành phân hàng phải trả lời ngay: lô nào, bước nào, cần làm gì tiếp.</h1>
+        <p class="lead">Bộ mockup này tập trung vào trải nghiệm thật trong kho: quản lý nhiều lô song song, nhận dữ liệu từ API, chốt kế hoạch, mở ca, quét SKU, đèn sáng và xử lý sự cố mà không làm người vận hành phải đoán.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="./batch-hub.html">Mở concept đề xuất</a>
+          <a class="btn btn-secondary" href="../index.html">Mở prototype đầy đủ</a>
+        </div>
+        <div class="metrics">
+          <div class="metric"><div class="v">5</div><div class="k">bước pipeline chính</div></div>
+          <div class="metric"><div class="v">3</div><div class="k">persona vận hành</div></div>
+          <div class="metric"><div class="v">1</div><div class="k">hành động chính mỗi màn</div></div>
+        </div>
       </div>
-      <span class="tag" style="background:rgba(200,125,14,.14);color:#e09a2d">CONCEPT B</span>
-      <h2>Một đường thẳng</h2>
-      <p>Cả quy trình là một wizard 5 bước toàn màn hình — mỗi bước đúng một việc, một nút tiếp tục. Người chưa từng dùng phần mềm kho hiểu ngay trong 30 giây.</p>
-      <div class="fit"><b>Hợp khi:</b> ưu tiên đào tạo nhanh, thao tác trên tablet tại trạm.</div>
-      <a class="btn" href="./wizard.html">Mở concept B →</a>
-    </div>
 
-    <div class="card" style="--accent:#7c6cff">
-      <div class="preview pv-bh">
-        <div class="row" style="top:14px"><span class="dot" style="background:#41bf58"></span></div>
-        <div class="row" style="top:36px"><span class="dot" style="background:#ffb01f"></span></div>
-        <div class="row" style="top:58px"><span class="dot" style="background:#7c6cff"></span></div>
-        <div class="row" style="top:80px"><span class="dot" style="background:#f0564a"></span></div>
+      <div class="demo-frame" aria-label="Batch Hub preview">
+        <div class="demo-chrome">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span class="mono">BATCH-HUB · live preview</span>
+        </div>
+        <div class="demo-body">
+          <div class="batch-line">
+            <div>
+              <div class="batch-code">BATCH-20260611-004</div>
+              <div class="batch-meta">12 SKU · 5 cửa hàng · Khu A/B</div>
+            </div>
+            <span class="pill"><i></i>Đang chạy</span>
+          </div>
+          <div class="mini-workspace">
+            <div class="steps">
+              <div class="step">Dữ liệu</div>
+              <div class="step">Kế hoạch</div>
+              <div class="step on">Vận hành</div>
+              <div class="step">Biên bản</div>
+            </div>
+            <div class="map">
+              <div class="rack">
+                <span class="cell"></span><span class="cell on"></span><span class="cell"></span><span class="cell"></span><span class="cell on"></span><span class="cell"></span>
+                <span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell on"></span><span class="cell"></span><span class="cell"></span>
+                <span class="cell on"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span><span class="cell on"></span>
+                <span class="cell"></span><span class="cell"></span><span class="cell on"></span><span class="cell"></span><span class="cell"></span><span class="cell"></span>
+              </div>
+              <div class="scan">
+                <div>
+                  <div class="hint">SKU đang quét</div>
+                  <div class="big">SKU-104</div>
+                </div>
+                <div class="hint">Đèn sáng tại 5 bin · chờ xác nhận</div>
+              </div>
+            </div>
+          </div>
+          <div class="batch-line">
+            <div>
+              <div class="batch-code">BATCH-20260611-005</div>
+              <div class="batch-meta">Chưa nhận đủ API</div>
+            </div>
+            <span class="pill" style="border-color:rgba(77,141,246,.32);background:rgba(77,141,246,.10);color:#a9c9ff"><i style="background:var(--blue)"></i>Chờ dữ liệu</span>
+          </div>
+        </div>
       </div>
-      <span class="tag" style="background:rgba(124,108,255,.14);color:var(--purple)">CONCEPT C</span>
-      <h2>Hub theo lô</h2>
-      <p>Trang chủ là hộp thư các lô hàng; mở một lô là vào workspace riêng với các giai đoạn dạng tab. Phong cách SaaS hiện đại, mạnh khi chạy nhiều lô song song.</p>
-      <div class="fit"><b>Hợp khi:</b> kho lớn nhiều lô/ngày, nhiều người cùng phối hợp.</div>
-      <a class="btn" href="./batch-hub.html">Mở concept C →</a>
-    </div>
-  </div>
+    </section>
 
-  <div class="foot">
-    Bản hiện tại (control-room đầy đủ chức năng): <a href="../index.html">mở app chính →</a><br>
-    Wireframe demo — dữ liệu mô phỏng · Rockship
-  </div>
+    <section class="section">
+      <div class="decision">
+        <div>
+          <h2>Đề xuất hướng chính: Batch Hub + Control Room cho màn giám sát</h2>
+          <p>Batch Hub phù hợp nhất cho vận hành hằng ngày vì lô là đơn vị công việc tự nhiên. Mission Control dùng làm màn giám sát ca hoặc demo màn hình lớn. Wizard giữ lại khi cần đào tạo người mới.</p>
+        </div>
+        <a class="btn btn-primary" href="./batch-hub.html">Review Batch Hub</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>Persona cần tối ưu</h2>
+          <p>Mockup không chỉ đẹp; mỗi vai trò phải thấy đúng thông tin và đúng quyền thao tác.</p>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        <div class="card persona">
+          <div class="avatar" style="color:var(--amber)">OP</div>
+          <div>
+            <h3>Quản lý vận hành</h3>
+            <p>Cần biết lô nào đang kẹt, bước tiếp theo là gì, có được mở ca chưa và sự cố nào phải xử lý ngay.</p>
+          </div>
+        </div>
+        <div class="card persona">
+          <div class="avatar" style="color:var(--green)">NV</div>
+          <div>
+            <h3>Nhân viên trạm</h3>
+            <p>Cần màn hình ít nhiễu: quét thẻ, quét SKU, nhìn số lượng, bỏ hàng đúng bin, xác nhận nhanh.</p>
+          </div>
+        </div>
+        <div class="card persona">
+          <div class="avatar" style="color:var(--blue)">IT</div>
+          <div>
+            <h3>IT / kỹ thuật</h3>
+            <p>Cần nhìn trạng thái controller, test đèn, mapping địa chỉ bin và khoanh vùng lỗi thiết bị.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>Journey 5 bước</h2>
+          <p>Đây là xương sống UX. Mỗi bước phải có trạng thái, điều kiện mở khóa và hành động chính.</p>
+        </div>
+      </div>
+      <div class="journey">
+        <div class="card"><h3>Nhận dữ liệu</h3><p>Hiển thị API 1/API 2, thời điểm nhận, số dòng, lỗi định dạng và nút đối chiếu.</p></div>
+        <div class="card"><h3>Chốt kế hoạch</h3><p>So khớp tồn kho với kế hoạch, nêu SKU thiếu/dư và cho phép chỉnh tay trước khi khóa.</p></div>
+        <div class="card"><h3>Chuẩn bị ca</h3><p>Load layout, ping controller, test đèn, kiểm tra bin trước khi người vận hành được mở ca.</p></div>
+        <div class="card"><h3>Ca chạy</h3><p>Quét nhân viên, quét SKU, đèn sáng theo cửa hàng, xác nhận bin, log mọi thao tác.</p></div>
+        <div class="card"><h3>Biên bản</h3><p>Tổng hợp sản lượng, thiếu hàng, lỗi đèn, thời gian ca và đường dẫn báo cáo.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>3 concept đang có</h2>
+          <p>Dùng các concept này để review hướng giao diện trước khi khóa style cuối.</p>
+        </div>
+      </div>
+      <div class="grid grid-3">
+        <a class="card interactive" style="--accent:#ffb01f" href="./mission-control.html">
+          <div class="preview pv-mc">
+            <div class="mapbox"></div>
+            <span class="led" style="top:38px;left:108px"></span>
+            <span class="led" style="top:64px;left:158px;opacity:.72"></span>
+            <span class="led" style="top:50px;left:208px;opacity:.52"></span>
+            <span class="hud" style="top:8px;left:10px;right:10px;height:10px"></span>
+            <span class="hud" style="bottom:8px;left:10px;width:52px;height:30px"></span>
+            <span class="hud" style="bottom:8px;right:10px;width:52px;height:44px"></span>
+          </div>
+          <span class="tag" style="background:rgba(255,176,31,.14);color:var(--amber)">CONCEPT A</span>
+          <h3>Mission Control</h3>
+          <p>Sơ đồ kho toàn màn hình, chỉ số dạng HUD, hợp màn giám sát lớn và demo trực quan.</p>
+          <div class="fit"><b>Mạnh nhất:</b> cảm giác control-room, thấy đèn và tiến độ ca ngay.</div>
+          <span class="concept-btn">Mở concept A</span>
+        </a>
+
+        <a class="card interactive" style="--accent:#c87d0e" href="./wizard.html">
+          <div class="preview pv-wz">
+            <span class="bar"><i></i></span>
+            <span class="ttl"></span>
+            <span class="cell on" style="left:24px"></span>
+            <span class="cell on" style="left:70px"></span>
+            <span class="cell" style="left:116px"></span>
+            <span class="cell" style="left:162px"></span>
+            <span class="cell" style="left:208px"></span>
+          </div>
+          <span class="tag" style="background:rgba(200,125,14,.14);color:#e09a2d">CONCEPT B</span>
+          <h3>Một đường thẳng</h3>
+          <p>Wizard 5 bước, mỗi màn một việc, hợp đào tạo nhanh và thao tác trên tablet.</p>
+          <div class="fit"><b>Mạnh nhất:</b> dễ hiểu, ít lựa chọn, giảm sai thao tác cho người mới.</div>
+          <span class="concept-btn">Mở concept B</span>
+        </a>
+
+        <a class="card interactive" style="--accent:#7c6cff" href="./batch-hub.html">
+          <div class="preview pv-bh">
+            <span class="row" style="top:14px"><i class="dot" style="background:#41bf58"></i></span>
+            <span class="row" style="top:38px"><i class="dot" style="background:#ffb01f"></i></span>
+            <span class="row" style="top:62px"><i class="dot" style="background:#7c6cff"></i></span>
+            <span class="row" style="top:86px"><i class="dot" style="background:#f0564a"></i></span>
+          </div>
+          <span class="tag" style="background:rgba(124,108,255,.14);color:var(--purple)">CONCEPT C</span>
+          <h3>Hub theo lô</h3>
+          <p>Inbox lô + workspace theo giai đoạn, hợp kho có nhiều lô chạy song song trong ngày.</p>
+          <div class="fit"><b>Mạnh nhất:</b> vận hành thực tế, tracking rõ trạng thái từng batch.</div>
+          <span class="concept-btn">Mở concept C</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>Talk track demo 90 giây</h2>
+          <p>Mở Batch Hub và đi đúng thứ tự này để stakeholder thấy trọn luồng chính lẫn giá trị UX.</p>
+        </div>
+      </div>
+      <div class="talktrack">
+        <div class="talk-item">
+          <span class="talk-time">0-15s</span>
+          <h3>Inbox lô</h3>
+          <p>Chỉ ra lô ưu tiên, cột Việc tiếp theo và cách lọc nhanh theo trạng thái.</p>
+        </div>
+        <div class="talk-item">
+          <span class="talk-time">15-30s</span>
+          <h3>Nhận dữ liệu</h3>
+          <p>Mở lô demo, bấm Nhận dữ liệu để mô phỏng ERP/WMS đồng bộ.</p>
+        </div>
+        <div class="talk-item">
+          <span class="talk-time">30-45s</span>
+          <h3>Chốt kế hoạch</h3>
+          <p>Review SKU thiếu/dư, giải thích gate trước khi vận hành.</p>
+        </div>
+        <div class="talk-item">
+          <span class="talk-time">45-75s</span>
+          <h3>Ca chạy</h3>
+          <p>Bấm Tự chạy demo để thấy quét thẻ, quét SKU, đèn sáng và xác nhận bin.</p>
+        </div>
+        <div class="talk-item">
+          <span class="talk-time">75-90s</span>
+          <h3>Biên bản</h3>
+          <p>Kết thúc bằng sản lượng, phần thiếu và báo cáo sau ca.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>Checklist review UI/UX</h2>
+          <p>Dùng checklist này khi trình bày hoặc nhận feedback từ stakeholder.</p>
+        </div>
+      </div>
+      <div class="checks">
+        <div class="check"><i>✓</i><div><b>Luôn thấy bước tiếp theo</b><span>Mỗi trạng thái batch có một primary action rõ ràng.</span></div></div>
+        <div class="check"><i>✓</i><div><b>Gate có lý do</b><span>Màn bị khóa phải nói thiếu dữ liệu, chưa chốt kế hoạch hay chưa test thiết bị.</span></div></div>
+        <div class="check"><i>✓</i><div><b>Mã và số lượng dễ quét mắt</b><span>SKU, batch, bin, số lượng dùng mono và contrast cao.</span></div></div>
+        <div class="check"><i>✓</i><div><b>Sự cố có đường xử lý</b><span>Thiếu hàng, lỗi đèn, sai SKU đều có cảnh báo và bước phục hồi.</span></div></div>
+        <div class="check"><i>✓</i><div><b>Phân quyền không mơ hồ</b><span>Quản lý xem/duyệt, vận hành thao tác, IT cấu hình/test thiết bị.</span></div></div>
+        <div class="check"><i>✓</i><div><b>Demo tách khỏi UI sản phẩm</b><span>Nút mô phỏng phải rõ là công cụ demo, không lẫn với thao tác thật.</span></div></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="foot">Static HTML prototype · mở trực tiếp bằng trình duyệt, không cần server</div>
+</div>
 </body>
 </html>
