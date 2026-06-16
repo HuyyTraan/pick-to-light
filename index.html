@@ -354,6 +354,19 @@ tr:last-child td { border-bottom: none; }
 /* phần duyệt gán mờ đi khi chưa nhận dữ liệu API */
 .assign-gated { transition: opacity .25s ease, filter .25s ease; }
 .assign-gated.off { opacity: .22; filter: saturate(.4); pointer-events: none; user-select: none; }
+.assign-scale-hint { display:none; align-items:flex-start; gap:10px; margin-bottom:10px; padding:10px 12px; border:1px solid rgba(77,141,246,.28); background:var(--accent-dim); border-radius:var(--radius); color:var(--accent); font-size:12px; line-height:1.45; }
+.assign-scale-hint.show { display:flex; }
+.assign-scale-hint b { color:var(--text); }
+.assign-raw-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:12px; }
+.assign-raw-grid.wide { grid-template-columns:1fr; }
+.assign-raw-note { display:flex; align-items:flex-start; gap:9px; padding:9px 12px; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface2); color:var(--text-muted); font-size:11.5px; line-height:1.45; margin-bottom:10px; }
+.assign-data-table { min-width:100%; }
+.assign-data-table.wide th, .assign-data-table.wide td { min-width:68px; }
+.assign-data-table.wide th:first-child, .assign-data-table.wide td:first-child { min-width:110px; }
+.assign-table-wrap { max-height:calc(100vh - 320px); overflow:auto; }
+.assign-table-wrap table { min-width:max-content; }
+.assign-table-wrap th, .assign-table-wrap td { min-width:68px; }
+.assign-table-wrap th:first-child, .assign-table-wrap td:first-child { min-width:170px; }
 /* sticky confirm bar — cuộn xuống vẫn thấy nút chốt + trạng thái */
 .assign-sticky-bar { position: sticky; bottom: 0; z-index: 20; background: var(--surface); border-top: 2px solid var(--border); padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .wf-arrow { color:var(--text-subtle); font-size:14px; }
@@ -381,8 +394,47 @@ tr:last-child td { border-bottom: none; }
 .dash-bar { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; height: 100%; justify-content: flex-end; }
 .dash-bar .bar { width: 100%; max-width: 36px; border-radius: 6px 6px 0 0; }
 .dash-bar .lbl { font-size: 10px; color: var(--text-muted); font-family: var(--font-mono); }
+.ops-focus-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, .8fr); gap: 14px; margin-bottom: 16px; align-items: stretch; }
+.ops-focus-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
+.ops-focus-card.primary { border-color: rgba(77,141,246,.45); background: linear-gradient(135deg, rgba(77,141,246,.14), rgba(255,176,31,.05)), var(--surface); }
+.ops-eyebrow { font-size: 11px; font-weight: 700; color: var(--text-subtle); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+.ops-decision-title { font-size: 21px; font-weight: 700; letter-spacing: -.03em; margin-bottom: 6px; }
+.ops-decision-sub { font-size: 13px; color: var(--text-muted); line-height: 1.55; max-width: 680px; }
+.ops-decision-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.ops-status-pill { display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.ops-status-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.ops-status-pill.blue { background: var(--accent-dim); color: var(--accent); }
+.ops-status-pill.yellow { background: var(--yellow-dim); color: var(--yellow); }
+.ops-status-pill.green { background: var(--green-dim); color: var(--green); }
+.ops-status-pill.red { background: var(--red-dim); color: var(--red); }
+.ops-compact-kpis { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin-top: 16px; }
+.ops-compact-kpi { background: rgba(255,255,255,.02); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; min-width: 0; }
+.ops-compact-kpi .v { font-family: var(--font-mono); font-size: 22px; font-weight: 700; line-height: 1; }
+.ops-compact-kpi .k { font-size: 11px; color: var(--text-muted); margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ops-risk-list { display: flex; flex-direction: column; gap: 9px; }
+.ops-risk { display: flex; align-items: flex-start; gap: 9px; padding: 10px 11px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface2); }
+.ops-risk .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.ops-risk .t { font-size: 12.5px; font-weight: 700; }
+.ops-risk .s { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }
+.ops-panel-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); gap: 14px; align-items: start; }
+.ops-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; box-shadow: var(--shadow); }
+.ops-panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.ops-panel-title { font-size: 13px; font-weight: 700; color: var(--text); }
+.ops-panel-sub { font-size: 11.5px; color: var(--text-subtle); }
+.ops-decision-row { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 11px; align-items: center; padding: 11px 0; border-top: 1px solid var(--border); }
+.ops-decision-row:first-of-type { border-top: none; padding-top: 0; }
+.ops-row-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 58px; height: 24px; padding: 0 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
+.ops-row-main { min-width: 0; }
+.ops-row-title { font-size: 13px; font-weight: 700; line-height: 1.3; }
+.ops-row-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; }
+.ops-decision-row .btn { justify-self: end; }
+.ops-shift-card { display: grid; gap: 10px; }
+.ops-shift-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 11px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface2); }
+.ops-shift-line span:first-child { color: var(--text-muted); font-size: 12px; }
+.ops-shift-line b { font-family: var(--font-mono); font-size: 13px; }
+@media (max-width: 1100px) { .ops-focus-grid, .ops-panel-grid { grid-template-columns: 1fr; } .ops-compact-kpis { grid-template-columns: repeat(2, minmax(0,1fr)); } }
 @media (max-width: 1100px) { .dash-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 460px) { .dash-grid { grid-template-columns: 1fr; } }
+@media (max-width: 460px) { .dash-grid, .ops-compact-kpis { grid-template-columns: 1fr; } .ops-decision-row { grid-template-columns: 1fr; } .ops-decision-row .btn { justify-self: stretch; } .ops-shift-line { align-items: flex-start; flex-direction: column; gap: 4px; } }
 
 /* ── OPERATION (PUT-TO-LIGHT) ── */
 .op-bin { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 16px; transition: all .15s; position: relative; box-shadow: var(--shadow); }
@@ -444,6 +496,32 @@ tr:last-child td { border-bottom: none; }
 .opz-card.sel { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(47,111,237,.25); background: var(--accent-dim); }
 .opz-card.lit { border-color: var(--light-on); }
 .opz-card.lit.sel { border-color: var(--light-on); box-shadow: 0 0 0 1px rgba(245,163,0,.3); }
+.opz-card.issue { border-color:rgba(240,86,74,.55); background:rgba(240,86,74,.08); }
+.opz-card.no-worker { border-color:rgba(217,161,60,.45); }
+.opz-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
+.opz-toolbar-title { font-size:12px; font-weight:700; color:var(--text); }
+.opz-toolbar-sub { font-size:11px; color:var(--text-muted); margin-top:2px; }
+.opz-filters { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.opz-filter { border:1px solid var(--border); background:var(--surface2); color:var(--text-muted); border-radius:999px; padding:5px 9px; font-size:11px; font-family:var(--font-ui); font-weight:600; cursor:pointer; }
+.opz-filter:hover { border-color:var(--accent); color:var(--text); }
+.opz-filter.active { border-color:var(--accent); background:var(--accent-dim); color:var(--accent); }
+.opz-filter-note { margin:-6px 0 12px; font-size:11px; color:var(--text-subtle); }
+.opz-strip.compact { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 8px; }
+.opz-card.compact { padding: 8px 9px; border-radius: 9px; min-height: 94px; }
+.opz-card.compact b { font-size: 11.5px !important; }
+.opz-card.compact .opz-full-line { display:none; }
+.opz-mini-row { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:6px; font-size:10.5px; color:var(--text-muted); }
+.opz-mini-status { display:inline-flex; align-items:center; max-width:100%; min-height:18px; padding:2px 6px; border-radius:999px; background:var(--surface3); font-size:10px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.opz-mini-status.issue { background:var(--red-dim); color:var(--red); }
+.opz-mini-status.active { background:var(--light-on-dim); color:var(--light-on); }
+.opz-mini-status.no-worker { background:var(--yellow-dim); color:var(--yellow); }
+.opz-mini-status.done { background:var(--green-dim); color:var(--green); }
+.opz-detail-zoom { border:1px solid rgba(77,141,246,.34); border-radius:12px; padding:12px; background:linear-gradient(180deg, rgba(77,141,246,.08), transparent 58%), var(--surface2); }
+.opz-detail-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:10px; flex-wrap:wrap; }
+.opz-detail-title { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; }
+.opz-detail-sub { font-size:11px; color:var(--text-muted); margin-top:3px; }
+.opz-back { border:1px solid var(--border); background:var(--surface); color:var(--text); border-radius:8px; padding:7px 11px; font-family:var(--font-ui); font-size:12px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+.opz-back:hover { border-color:var(--accent); color:var(--accent); background:var(--accent-dim); }
 
 /* ── CONTROL-ROOM LAYOUT (màn vận hành) ── */
 #screen-operation { padding-bottom: calc(var(--demobar-h) + 6px); }
@@ -1043,10 +1121,11 @@ body.login-mode .main { margin-left: 0; margin-top: 0; margin-bottom: 0; }
     </div>
     <input class="input" placeholder="Tìm SKU / tên hàng..." style="width:180px;margin-left:auto" oninput="searchAssign(this.value)">
   </div>
+  <div id="assign-scale-hint" class="assign-scale-hint assign-gated"></div>
 
   <!-- Table -->
   <div class="card assign-gated" style="padding:0">
-    <div class="table-wrap" style="max-height:calc(100vh - 320px);overflow-y:auto">
+    <div class="table-wrap assign-table-wrap">
       <table id="assign-table">
         <thead id="assign-thead" style="position:sticky;top:0;background:var(--surface2);z-index:10"><!-- rendered by JS --></thead>
         <tbody id="assign-tbody"></tbody>
@@ -1194,12 +1273,12 @@ body.login-mode .main { margin-left: 0; margin-top: 0; margin-bottom: 0; }
       <div style="display:flex;gap:8px;align-items:center">
         <select class="input select" id="zone-area-select" onchange="switchLayoutZone(this.value)" style="width:160px"></select>
         <button class="btn btn-secondary" id="btn-undo" onclick="undoDrag()" disabled title="Hoàn tác kéo thả (Ctrl+Z)" style="opacity:.4">↩ Hoàn tác</button>
-        <button class="btn btn-secondary" onclick="openAddZoneModal()">+ Thêm khu vực</button>
-        <button class="btn btn-primary" onclick="saveLayout()">Lưu layout</button>
+        <button class="btn btn-secondary" id="layout-add-zone-btn" onclick="openAddZoneModal()">+ Thêm khu vực</button>
+        <button class="btn btn-primary" id="layout-save-btn" onclick="saveLayout()">Lưu layout</button>
       </div>
     </div>
     <div id="layout-role-banner" style="margin-top:10px;background:var(--yellow-dim);border:1px solid rgba(210,153,34,.3);border-radius:var(--radius);padding:8px 14px;font-size:12px;color:var(--yellow)">
-      Chế độ xem — Chỉ <strong>IT / Kỹ Thuật</strong> mới có quyền: kéo thả đèn, thêm/xóa kệ &amp; tầng, chỉnh sửa ngăn
+      Chế độ xem — Quản Lý Vận Hành có thể thêm khu vực; IT / Kỹ Thuật phụ trách gán đèn và controller
     </div>
   </div>
 
@@ -1896,7 +1975,7 @@ const screens = {
 // ════════ ROLE / PERMISSION CORE ════════
 const ROLE_INFO = {
   manager: { name: 'Tổng Quản Lý',      short: 'Quản Lý',   icon: '', person: 'Phạm Thị Hà',   initials: 'PH', desc: 'Giám sát toàn hệ thống: xem dashboard KPI, theo dõi LOT/Batch, kết quả phân hàng và báo cáo. Không thao tác vận hành trực tiếp.' },
-  ops:     { name: 'Quản Lý Vận Hành',  short: 'Vận Hành',  icon: '', person: 'Nguyễn Văn An',  initials: 'NA', desc: 'Chuẩn bị & điều phối lô hàng: nhận dữ liệu API, xác nhận gán tự động, giám sát & điều khiển ca phân hàng, xem báo cáo.' },
+  ops:     { name: 'Quản Lý Vận Hành',  short: 'Vận Hành',  icon: '', person: 'Nguyễn Văn An',  initials: 'NA', desc: 'Chuẩn bị & điều phối lô hàng: nhận dữ liệu API, xác nhận gán tự động, quản lý khu vực layout, giám sát & điều khiển ca phân hàng.' },
   it:      { name: 'IT / Kỹ Thuật',     short: 'IT',        icon: '', person: 'Lê Văn Cường',   initials: 'LC', desc: 'Cài đặt & bảo trì hệ thống: tạo layout kho, gán đèn, test light module và cấu hình thiết bị (controller, block, đèn, user).' },
 };
 
@@ -1918,7 +1997,7 @@ const EDIT = {
   autoassign:    ['ops'],
   operation:     ['ops'],      // ops điều khiển ca (tạm dừng / kết thúc); manager chỉ giám sát
   replenishment: ['ops'],
-  layout:        ['it'],
+  layout:        ['ops','it'],
 };
 
 // Quy trình tuần tự theo role — dùng cho stepper + hướng dẫn trên dashboard
@@ -2022,7 +2101,9 @@ function roleName()  { return ROLE_INFO[currentRole].name; }
 function canAccess(s){ return (ACCESS[s] || []).includes(currentRole); }
 function canEdit(s)  { return EDIT[s] ? EDIT[s].includes(currentRole) : canAccess(s); }
 function canEditLayout() { return canEdit('layout'); }
-function isITRole() { return canEditLayout(); } // backward-compat cho code layout cũ
+function canEditLayoutStructure() { return ['ops','it'].includes(currentRole); }
+function canEditLayoutDevices() { return currentRole === 'it'; }
+function isITRole() { return canEditLayoutDevices(); } // backward-compat: thao tác gán/chỉnh đèn vẫn là IT
 
 function showScreen(id) {
   if (id === 'import') id = 'autoassign';   // màn nhận dữ liệu đã gộp vào Chuẩn bị lô hàng (sync tự động)
@@ -2259,6 +2340,104 @@ function weekBars() {
     `<div class="dash-bar"><div class="bar" style="height:${v}%;background:${i === 4 ? 'var(--accent)' : 'var(--surface3)'}"></div><div class="lbl">${days[i]}</div></div>`).join('')}</div>`;
 }
 
+function opsStatusPill(cls, label) {
+  return `<span class="ops-status-pill ${cls}">${label}</span>`;
+}
+function opsRisk(cls, title, sub) {
+  const colors = { red: 'var(--red)', yellow: 'var(--yellow)', blue: 'var(--accent)', green: 'var(--green)' };
+  return `<div class="ops-risk">
+    <span class="dot" style="background:${colors[cls] || 'var(--text-subtle)'}"></span>
+    <div><div class="t">${title}</div><div class="s">${sub}</div></div>
+  </div>`;
+}
+function opsKpi(value, label) {
+  return `<div class="ops-compact-kpi"><div class="v">${value}</div><div class="k">${label}</div></div>`;
+}
+function opsDecisionRow(badge, cls, title, sub, screen, btn, primary) {
+  const map = {
+    blue: 'background:var(--accent-dim);color:var(--accent)',
+    yellow: 'background:var(--yellow-dim);color:var(--yellow)',
+    green: 'background:var(--green-dim);color:var(--green)',
+    red: 'background:var(--red-dim);color:var(--red)',
+    purple: 'background:var(--purple-dim);color:var(--purple)',
+  };
+  return `<div class="ops-decision-row">
+    <span class="ops-row-badge" style="${map[cls] || map.blue}">${badge}</span>
+    <div class="ops-row-main"><div class="ops-row-title">${title}</div><div class="ops-row-sub">${sub}</div></div>
+    <button class="btn ${primary ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="showScreen('${screen}')">${btn}</button>
+  </div>`;
+}
+function opsSnapshot() {
+  const apiCount = (_importState.api1 ? 1 : 0) + (_importState.api2 ? 1 : 0);
+  const imported = apiCount === 2;
+  const shiftDone = _batchStatuses[BATCH.id] === 'done';
+  const live = _opPhase === 'live' && !shiftDone;
+  const done = _opDoneCount();
+  const total = _opQueue.length || BATCH_TOTALS.skuCount || 1;
+  const progress = Math.round(done / total * 100);
+  const missing = BATCH_TOTALS.nShort || 0;
+  const surplus = BATCH_TOTALS.nSurplus || 0;
+  let focus;
+  if (!imported) {
+    focus = {
+      pill: opsStatusPill('blue', 'Chờ dữ liệu'),
+      title: `Nhận đủ dữ liệu cho lô ${BATCH.id}`,
+      sub: `Mới có ${apiCount}/2 nguồn API. Chưa nên chốt kế hoạch khi dữ liệu hàng tiếp nhận và kế hoạch phân phối chưa đủ.`,
+      screen: 'autoassign',
+      btn: 'Nhận dữ liệu',
+    };
+  } else if (!_mapped) {
+    focus = {
+      pill: opsStatusPill('yellow', 'Cần đối chiếu'),
+      title: 'Đối chiếu 2 nguồn trước khi chốt',
+      sub: 'Dữ liệu đã về đủ. Bước tiếp theo là so sánh tồn kho với nhu cầu phân phối để phát hiện thiếu, dư hoặc SKU lệch.',
+      screen: 'autoassign',
+      btn: 'Đối chiếu dữ liệu',
+    };
+  } else if (!_planConfirmed) {
+    focus = {
+      pill: opsStatusPill('yellow', 'Chờ chốt kế hoạch'),
+      title: 'Duyệt phân bổ và chốt kế hoạch',
+      sub: `${BATCH_TOTALS.skuCount} SKU đã được gán vào ${STORE_BINS.length} cửa hàng. Cần kiểm tra các SKU thiếu/dư trước khi mở ca.`,
+      screen: 'autoassign',
+      btn: 'Duyệt & chốt',
+    };
+  } else if (!live && !shiftDone) {
+    focus = {
+      pill: opsStatusPill('blue', 'Chuẩn bị ca'),
+      title: 'Chạy checklist trước khi mở ca',
+      sub: 'Kế hoạch đã chốt. Cần xác nhận layout, thiết bị, dữ liệu và nhân sự trước khi cho trạm phân hàng bắt đầu.',
+      screen: 'operation',
+      btn: 'Mở checklist',
+    };
+  } else if (live) {
+    focus = {
+      pill: opsStatusPill('green', 'Ca đang chạy'),
+      title: `Theo dõi tiến độ phân hàng ${progress}%`,
+      sub: `${done}/${total} SKU đã xử lý. Theo dõi khu chậm, ngoại lệ quét và nhu cầu bổ sung để không làm nghẽn ca.`,
+      screen: 'operation',
+      btn: 'Vào vận hành',
+    };
+  } else {
+    focus = {
+      pill: opsStatusPill('green', 'Đã đóng ca'),
+      title: 'Xem biên bản và tổng kết ca',
+      sub: 'Lô hiện tại đã hoàn tất. Màn báo cáo dùng để xem sai lệch, thời lượng ca và các điểm cần cải thiện cho ca sau.',
+      screen: 'reports',
+      btn: 'Xem báo cáo',
+    };
+  }
+  return {
+    apiCount, imported, shiftDone, live, done, total, progress, missing, surplus, focus,
+    risks: [
+      missing ? { cls: 'red', title: `${missing} SKU thiếu tồn`, sub: 'Đã bỏ cửa hàng ưu tiên thấp; phần thiếu cần theo dõi bổ sung hoặc chuyển lô sau.' }
+              : { cls: 'green', title: 'Không có SKU thiếu tồn', sub: 'Kế hoạch hiện tại đủ hàng theo dữ liệu đã nhận.' },
+      { cls: 'yellow', title: 'CTRL-003 cần theo dõi', sub: 'Khu C có thiết bị offline trong demo; cần IT xác nhận trước khi mở ca thật.' },
+      { cls: imported ? 'green' : 'blue', title: `${apiCount}/2 nguồn API đã nhận`, sub: imported ? 'Đủ dữ liệu để đối chiếu và chốt kế hoạch.' : 'Đây là gate chính trước mọi quyết định vận hành.' },
+    ],
+  };
+}
+
 function dashFlowGuide() {
   // OPS: pipeline lô hàng SỐNG — bước nào xong/khóa/đang làm + một việc tiếp theo duy nhất
   if (currentRole === 'ops') {
@@ -2395,33 +2574,94 @@ function dashBodyByRole() {
         </div>
       </div>`;
   }
-  const task = (badge, cls, text, screen, btn, primary) => `<div style="display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--border);border-radius:10px">
-      <span class="badge ${cls}" style="font-size:10px">${badge}</span><span style="flex:1;font-size:13px">${text}</span>
-      <button class="btn ${primary ? 'btn-primary' : 'btn-secondary'} btn-sm" onclick="showScreen('${screen}')">${btn}</button></div>`;
   // ops
+  const snap = opsSnapshot();
   return `
-    <div class="dash-grid">
-      ${statCard('box', 'var(--accent)', 'var(--accent-dim)', BATCH_TOTALS.skuCount, 'SKU lô hiện tại', null, BATCH.id)}
-      ${statCard('truck', 'var(--yellow)', 'var(--yellow-dim)', '2', 'Batch chờ xử lý', null, 'chờ nhận dữ liệu API')}
-      ${statCard('check', 'var(--green)', 'var(--green-dim)', '7', 'Hoàn tất hôm nay', { up: true, v: '+2' }, '100% không lỗi')}
-      ${statCard('store', 'var(--purple)', 'var(--purple-dim)', BATCH.storeBins.length, 'Cửa hàng nhận hàng', null, 'lô ' + BATCH.id)}
-    </div>
-    <div class="row" style="gap:16px;align-items:flex-start">
-      <div class="card" style="flex:1.6">
-        <div class="card-title">Việc cần làm hôm nay</div>
-        <div style="display:flex;flex-direction:column;gap:8px">
-          ${task('Mới', 'badge-blue', `Lô <strong>${BATCH.id}</strong> có dữ liệu mới từ API — nhận & duyệt gán`, 'autoassign', 'Duyệt & chốt', true)}
-          ${task('Chờ', 'badge-yellow', 'Lô <strong>BATCH-…005</strong> dự kiến có dữ liệu 14:00', 'lot', 'Xem batch', false)}
-          ${task('8 ngăn', 'badge-purple', 'Bổ sung hàng khu vực A', 'replenishment', 'Bổ sung', false)}
+    <div class="ops-focus-grid">
+      <div class="ops-focus-card primary">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div class="ops-eyebrow">Việc cần làm ngay</div>
+          ${snap.focus.pill}
+        </div>
+        <div class="ops-decision-title">${snap.focus.title}</div>
+        <div class="ops-decision-sub">${snap.focus.sub}</div>
+        <div class="ops-decision-actions">
+          <button class="btn btn-primary" onclick="showScreen('${snap.focus.screen}')">${snap.focus.btn} ${ico('arrowRight', 14, 2.2)}</button>
+          <button class="btn btn-secondary" onclick="showScreen('lot')">Xem lô ${BATCH.id}</button>
+        </div>
+        <div class="ops-compact-kpis">
+          ${opsKpi(BATCH_TOTALS.skuCount, 'SKU trong lô')}
+          ${opsKpi(STORE_BINS.length, 'Cửa hàng nhận')}
+          ${opsKpi(`${snap.apiCount}/2`, 'Nguồn API')}
+          ${opsKpi(`${snap.progress}%`, 'Tiến độ ca')}
         </div>
       </div>
-      <div class="card" style="flex:1">
-        <div class="card-title">Truy cập nhanh</div>
-        <div style="display:flex;flex-direction:column;gap:8px">
-          ${quickTile('lot', 'lot', 'Quản lý LOT / Batch')}
-          ${quickTile('autoassign', 'autoassign', 'Chuẩn bị lô hàng')}
-          ${quickTile('operation', 'operation', 'Vận hành phân hàng')}
+      <div class="ops-focus-card">
+        <div class="ops-panel-head">
+          <div><div class="ops-panel-title">Rủi ro cần chú ý</div><div class="ops-panel-sub">Chỉ giữ các tín hiệu ảnh hưởng quyết định</div></div>
+        </div>
+        <div class="ops-risk-list">
+          ${snap.risks.map(r => opsRisk(r.cls, r.title, r.sub)).join('')}
+        </div>
+      </div>
+    </div>
+    <div class="ops-panel-grid">
+      <div class="ops-panel">
+        <div class="ops-panel-head">
+          <div><div class="ops-panel-title">Hàng đợi quyết định</div><div class="ops-panel-sub">Những việc có thể làm tiếp từ màn hình này</div></div>
+        </div>
+        ${opsDecisionRow(
+          snap.imported ? 'Sẵn sàng' : 'Gate',
+          snap.imported ? 'green' : 'blue',
+          snap.imported ? 'Dữ liệu lô đã đủ để xử lý' : 'Nhận đủ 2 nguồn dữ liệu',
+          snap.imported ? `API 1 và API 2 đã có dữ liệu cho ${BATCH.id}.` : `Hiện mới có ${snap.apiCount}/2 nguồn, chưa đủ điều kiện đối chiếu.`,
+          'autoassign',
+          snap.imported ? 'Xem dữ liệu' : 'Nhận API',
+          !snap.imported
+        )}
+        ${opsDecisionRow(
+          _mapped ? 'Đã đối chiếu' : 'Cần làm',
+          _mapped ? 'green' : 'yellow',
+          _mapped ? 'Đối chiếu đã hoàn tất' : 'Đối chiếu tồn kho với kế hoạch',
+          _mapped ? `${BATCH_TOTALS.nOk || 0} SKU đủ, ${snap.missing} thiếu, ${snap.surplus} dư.` : 'Bước này giúp thấy ngay SKU nào thiếu/dư trước khi duyệt.',
+          'autoassign',
+          _mapped ? 'Xem phân bổ' : 'Đối chiếu',
+          snap.imported && !_mapped
+        )}
+        ${opsDecisionRow(
+          _planConfirmed ? 'Đã chốt' : 'Chờ duyệt',
+          _planConfirmed ? 'green' : 'yellow',
+          _planConfirmed ? 'Kế hoạch phân hàng đã chốt' : 'Duyệt kết quả gán tự động',
+          _planConfirmed ? `${BATCH_TOTALS.allocUnits.toLocaleString()} đơn vị sẵn sàng phân hàng.` : 'Sau khi chốt, nhân sự mới được mở checklist và chạy ca.',
+          'autoassign',
+          _planConfirmed ? 'Xem kế hoạch' : 'Duyệt',
+          _mapped && !_planConfirmed
+        )}
+        ${opsDecisionRow(
+          snap.live ? 'Live' : 'Ca',
+          snap.live ? 'green' : 'purple',
+          snap.live ? 'Ca phân hàng đang chạy' : 'Chuẩn bị và mở ca phân hàng',
+          snap.live ? `${snap.done}/${snap.total} SKU đã xử lý, theo dõi ngoại lệ tại màn vận hành.` : 'Checklist layout, thiết bị và dữ liệu là bước cuối trước khi mở trạm.',
+          'operation',
+          snap.live ? 'Theo dõi' : 'Mở ca',
+          _planConfirmed && !snap.shiftDone
+        )}
+      </div>
+      <div class="ops-panel">
+        <div class="ops-panel-head">
+          <div><div class="ops-panel-title">Tình hình ca</div><div class="ops-panel-sub">Tóm tắt đủ để quản lý không phải đi tìm</div></div>
+        </div>
+        <div class="ops-shift-card">
+          <div class="ops-shift-line"><span>Lô đang ưu tiên</span><b>${BATCH.id}</b></div>
+          <div class="ops-shift-line"><span>Phân bổ kế hoạch</span><b>${BATCH_TOTALS.allocUnits.toLocaleString()} / ${BATCH_TOTALS.totalUnits.toLocaleString()}</b></div>
+          <div class="ops-shift-line"><span>Khu vận hành</span><b>${BATCH.block || 'A-B-C'}</b></div>
+          <div class="ops-shift-line"><span>Trạng thái ca</span><b>${snap.shiftDone ? 'Đã đóng' : snap.live ? 'Đang chạy' : _planConfirmed ? 'Chờ checklist' : 'Chưa sẵn sàng'}</b></div>
+          <div class="ops-shift-line"><span>Ngoại lệ hiện tại</span><b>${_opExceptions.length || 0}</b></div>
+        </div>
+        <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px">
+          ${quickTile('operation', 'operation', 'Màn vận hành')}
           ${quickTile('replenishment', 'replenishment', 'Bổ sung hàng')}
+          ${quickTile('reports', 'reports', 'Báo cáo ca')}
         </div>
       </div>
     </div>`;
@@ -2488,9 +2728,29 @@ function renderLayoutScreen() {
 
 function updateRoleBanner() {
   const b = document.getElementById('layout-role-banner');
-  if (b) b.style.display = isITRole() ? 'none' : '';
+  if (b) {
+    if (currentRole === 'it') {
+      b.style.display = 'none';
+    } else if (currentRole === 'ops') {
+      b.style.display = '';
+      b.style.background = 'var(--accent-dim)';
+      b.style.borderColor = 'rgba(77,141,246,.3)';
+      b.style.color = 'var(--accent)';
+      b.innerHTML = 'Quản Lý Vận Hành có thể thêm/xóa khu vực, kệ và tầng. Gán lại địa chỉ đèn/controller vẫn do <strong>IT / Kỹ Thuật</strong> thực hiện.';
+    } else {
+      b.style.display = '';
+      b.style.background = 'var(--yellow-dim)';
+      b.style.borderColor = 'rgba(210,153,34,.3)';
+      b.style.color = 'var(--yellow)';
+      b.innerHTML = 'Chế độ xem — chỉ Quản Lý Vận Hành hoặc IT / Kỹ Thuật mới có quyền thay đổi layout kho.';
+    }
+  }
   const btn = document.getElementById('btn-update-cell');
-  if (btn) { btn.disabled = !isITRole(); btn.style.opacity = isITRole() ? '' : '.4'; }
+  if (btn) { btn.disabled = !canEditLayoutDevices(); btn.style.opacity = canEditLayoutDevices() ? '' : '.4'; }
+  const addZone = document.getElementById('layout-add-zone-btn');
+  if (addZone) { addZone.disabled = !canEditLayoutStructure(); addZone.style.opacity = canEditLayoutStructure() ? '' : '.4'; addZone.title = canEditLayoutStructure() ? '' : 'Chỉ Vận Hành hoặc IT mới có thể thêm khu vực'; }
+  const saveBtn = document.getElementById('layout-save-btn');
+  if (saveBtn) { saveBtn.disabled = !canEditLayoutStructure(); saveBtn.style.opacity = canEditLayoutStructure() ? '' : '.4'; }
 }
 
 function renderZoneDrop() {
@@ -2520,16 +2780,18 @@ function renderCurZone() {
 }
 
 function buildZoneHTML(zone) {
-  const it = isITRole();
-  const lk = it ? '' : 'opacity:.4;cursor:not-allowed';
-  const lt = it ? '' : 'title="Yêu cầu đăng nhập bằng role Quản Lý Vận Hành"';
+  const canStructure = canEditLayoutStructure();
+  const canDevices = canEditLayoutDevices();
+  const lk = canStructure ? '' : 'opacity:.4;cursor:not-allowed';
+  const lt = canStructure ? '' : 'title="Chỉ Quản Lý Vận Hành hoặc IT / Kỹ Thuật mới có thể chỉnh cấu trúc khu"';
+  const ld = canStructure ? '' : 'disabled';
 
   const shelvesHTML = zone.shelves.map((shelf, si) => `
     <div style="margin-bottom:14px">
       <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
         <span style="font-size:11px;color:var(--text-muted)">${shelf.name}</span>
-        <button class="btn btn-secondary btn-sm" style="${lk}" ${lt} onclick="addFloor('${zone.id}',${si})">+ Tầng</button>
-        <button class="btn btn-danger btn-sm" style="${lk}" ${lt} onclick="deleteShelf('${zone.id}',${si})">Xóa kệ</button>
+        <button class="btn btn-secondary btn-sm" style="${lk}" ${lt} ${ld} onclick="addFloor('${zone.id}',${si})">+ Tầng</button>
+        <button class="btn btn-danger btn-sm" style="${lk}" ${lt} ${ld} onclick="deleteShelf('${zone.id}',${si})">Xóa kệ</button>
       </div>
       <div class="shelf-visual">
         ${shelf.floors.map((floor, fi) => `
@@ -2539,9 +2801,9 @@ function buildZoneHTML(zone) {
               const has = addr && addr.trim() !== '' && addr !== '—';
               const isSel = _selPos && _selPos.z===zone.id && _selPos.si===si && _selPos.fi===fi && _selPos.ci===ci;
               const cls = 'shelf-cell' + (has?' has-light':'') + (isSel?' selected':'');
-              const drag = it
+              const drag = canDevices
                 ? `draggable="true" ondragstart="ldStart(event,this)" ondragover="ldOver(event,this)" ondrop="ldDrop(event,this)" ondragleave="ldLeave(event,this)" ondragend="ldEnd(event,this)"`
-                : `ondragover="ldOver(event,this)" ondrop="ldDrop(event,this)" ondragleave="ldLeave(event,this)"`;
+                : '';
               return `<div class="${cls}" data-z="${zone.id}" data-si="${si}" data-fi="${fi}" data-ci="${ci}" data-addr="${addr}" onclick="selCell(this)" ${drag}>${has?addr:'—'}</div>`;
             }).join('')}
           </div>`).join('')}
@@ -2559,8 +2821,8 @@ function buildZoneHTML(zone) {
       <span class="text-muted text-sm" style="margin-left:4px">— ${zone.shelves.length} kệ · ${zone.shelves.reduce((a,s)=>a+s.floors.length,0)} tầng</span>
       ${ctrlLabel}
       <div class="ml-auto" style="display:flex;gap:6px">
-        <button class="btn btn-ghost btn-sm" style="${lk}" ${lt} onclick="addShelf('${zone.id}')">+ Thêm kệ</button>
-        <button class="btn btn-danger btn-sm" style="${lk}" ${lt} onclick="deleteZone('${zone.id}')">Xóa khu vực</button>
+        <button class="btn btn-ghost btn-sm" style="${lk}" ${lt} ${ld} onclick="addShelf('${zone.id}')">+ Thêm kệ</button>
+        <button class="btn btn-danger btn-sm" style="${lk}" ${lt} ${ld} onclick="deleteZone('${zone.id}')">Xóa khu vực</button>
       </div>
     </div>
     <div class="khu-vuc-content">${shelvesHTML}</div>
@@ -2585,7 +2847,7 @@ function selCell(el) {
 }
 
 function updateCell() {
-  if (!isITRole()) { showToast('Chỉ IT / Kỹ Thuật mới có thể chỉnh sửa layout','warn'); return; }
+  if (!canEditLayoutDevices()) { showToast('Chỉ IT / Kỹ Thuật mới có thể chỉnh sửa địa chỉ đèn','warn'); return; }
   if (!_selPos) { showToast('Chưa chọn ngăn nào','warn'); return; }
   renderCurZone();
   const cel = document.querySelector(`[data-z="${_selPos.z}"][data-si="${_selPos.si}"][data-fi="${_selPos.fi}"][data-ci="${_selPos.ci}"]`);
@@ -2595,6 +2857,7 @@ function updateCell() {
 
 // ── DRAG & DROP ──
 function ldStart(e, el) {
+  if (!canEditLayoutDevices()) { e.preventDefault(); showToast('Chỉ IT / Kỹ Thuật mới có thể kéo thả địa chỉ đèn','warn'); return; }
   _dragSrc = {z:el.dataset.z,si:+el.dataset.si,fi:+el.dataset.fi,ci:+el.dataset.ci};
   el.classList.add('dragging');
   e.dataTransfer.effectAllowed = 'move';
@@ -2606,6 +2869,7 @@ function ldEnd(e, el)   { el.classList.remove('dragging'); document.querySelecto
 
 function ldDrop(e, el) {
   e.preventDefault(); el.classList.remove('drag-over');
+  if (!canEditLayoutDevices()) { _dragSrc = null; showToast('Chỉ IT / Kỹ Thuật mới có thể kéo thả địa chỉ đèn','warn'); return; }
   if (!_dragSrc) return;
   const dst = {z:el.dataset.z,si:+el.dataset.si,fi:+el.dataset.fi,ci:+el.dataset.ci};
   const s = _dragSrc;
@@ -2631,7 +2895,7 @@ function switchLayoutZone(zoneId) {
 }
 
 function openAddZoneModal() {
-  if (!isITRole()) { showToast('Chỉ IT / Kỹ Thuật mới có thể thêm khu vực','warn'); return; }
+  if (!canEditLayoutStructure()) { showToast('Chỉ Quản Lý Vận Hành hoặc IT / Kỹ Thuật mới có thể thêm khu vực','warn'); return; }
   document.getElementById('new-zone-name').value = `Khu vực ${String.fromCharCode(65+layoutZones.length)}`;
   document.getElementById('modal-add-zone').style.display = 'flex';
 }
@@ -2647,6 +2911,7 @@ function allocAddrs(count) {
 }
 
 function addZone() {
+  if (!canEditLayoutStructure()) { showToast('Chỉ Quản Lý Vận Hành hoặc IT / Kỹ Thuật mới có thể thêm khu vực','warn'); return; }
   const name = document.getElementById('new-zone-name').value.trim();
   if (!name) { showToast('Nhập tên khu vực','warn'); return; }
   const nS=+document.getElementById('new-zone-shelves').value||2;
@@ -2671,6 +2936,7 @@ function addZone() {
 let _pendingShelfZone = null, _pendingFloorZone = null, _pendingFloorSi = null;
 
 function addShelf(zoneId) {
+  if (!canEditLayoutStructure()) { showToast('Chỉ Quản Lý Vận Hành hoặc IT / Kỹ Thuật mới có thể thêm kệ','warn'); return; }
   _pendingShelfZone = zoneId;
   const ref = getZone(zoneId).shelves[0];
   document.getElementById('new-shelf-floors').value = ref?.floors.length || 3;
@@ -2679,6 +2945,7 @@ function addShelf(zoneId) {
 }
 function closeShelfModal() { document.getElementById('modal-add-shelf').style.display = 'none'; }
 function confirmAddShelf() {
+  if (!canEditLayoutStructure()) { showToast('Bạn không có quyền thêm kệ','warn'); return; }
   const nF = +document.getElementById('new-shelf-floors').value || 3;
   const nC = +document.getElementById('new-shelf-cols').value || 6;
   const zone = getZone(_pendingShelfZone);
@@ -2689,6 +2956,7 @@ function confirmAddShelf() {
 }
 
 function addFloor(zoneId, si) {
+  if (!canEditLayoutStructure()) { showToast('Chỉ Quản Lý Vận Hành hoặc IT / Kỹ Thuật mới có thể thêm tầng','warn'); return; }
   _pendingFloorZone = zoneId; _pendingFloorSi = si;
   const shelf = getZone(zoneId).shelves[si];
   document.getElementById('new-floor-cols').value = shelf.floors[0]?.cells.length || 6;
@@ -2696,6 +2964,7 @@ function addFloor(zoneId, si) {
 }
 function closeFloorModal() { document.getElementById('modal-add-floor').style.display = 'none'; }
 function confirmAddFloor() {
+  if (!canEditLayoutStructure()) { showToast('Bạn không có quyền thêm tầng','warn'); return; }
   const nC = +document.getElementById('new-floor-cols').value || 6;
   const shelf = getZone(_pendingFloorZone).shelves[_pendingFloorSi];
   const n = shelf.floors.length + 1;
@@ -2705,12 +2974,14 @@ function confirmAddFloor() {
 }
 
 function deleteShelf(zoneId, si) {
+  if (!canEditLayoutStructure()) { showToast('Bạn không có quyền xóa kệ','warn'); return; }
   const zone=getZone(zoneId);
   if (zone.shelves.length<=1){showToast('Cần ít nhất 1 kệ','warn');return;}
   zone.shelves.splice(si,1); _selPos=null; renderCurZone(); updateLayoutStats();
 }
 
 function deleteZone(zoneId) {
+  if (!canEditLayoutStructure()) { showToast('Bạn không có quyền xóa khu vực','warn'); return; }
   if (!confirm(`Xóa ${getZone(zoneId)?.name}? Thao tác không thể hoàn tác.`)) return;
   layoutZones = layoutZones.filter(z=>z.id!==zoneId);
   _curZone = layoutZones.length ? layoutZones[0].id : null;
@@ -2730,7 +3001,10 @@ function updateLayoutStats() {
   document.getElementById('stat-zones').textContent=layoutZones.length;
 }
 
-function saveLayout() { showToast('✓ Layout đã được lưu','success'); }
+function saveLayout() {
+  if (!canEditLayoutStructure()) { showToast('Bạn không có quyền lưu layout','warn'); return; }
+  showToast('✓ Layout đã được lưu','success');
+}
 
 // ── TOAST ──
 let _tTimer;
@@ -2990,7 +3264,7 @@ const SCALE_PRESETS = {
   m: { label: 'Vừa',  zones: 4, shelves: 3, floors: 3, cells: 8,  stores: 12, skus: 24 },
   l: { label: 'Lớn',  zones: 6, shelves: 4, floors: 4, cells: 10, stores: 24, skus: 48 },
 };
-let _scaleKey = 's';
+let _scaleKey = 'l';
 function _mulberry32(seed) { return function () { let t = seed += 0x6D2B79F5; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 const SKU_NAME_POOL = ['Áo thun trắng','Quần jean xanh','Giày thể thao','Túi xách da nâu','Mũ snapback đen','Áo hoodie xám','Thắt lưng da','Ví da nam','Kính râm UV','Tất thể thao','Khăn quàng len','Vòng tay bạc','Áo sơ mi kẻ','Quần short kaki','Dép sandal','Balo laptop','Đồng hồ thể thao','Áo khoác gió','Găng tay len','Bình giữ nhiệt','Ốp lưng dẻo','Sạc dự phòng','Tai nghe không dây','Sổ tay bìa da'];
@@ -3172,6 +3446,7 @@ function renderAssignRaw() {
   const el = document.getElementById('assign-raw');
   if (!el) return;
   const both = _importState.api1 && _importState.api2;
+  const wideStores = STORE_BINS.length > 8;
 
   // Sau khi đối chiếu: thu thành 1 dòng trạng thái + link xem lại dữ liệu gốc
   if (_mapped && !_rawOpen) {
@@ -3184,7 +3459,7 @@ function renderAssignRaw() {
     return;
   }
 
-  const panel = (key, tag, name, desc, bodyHTML, footNote) => {
+  const panel = (key, tag, name, desc, bodyHTML, footNote, wideNote = '') => {
     const ok = _importState[key], loading = _syncingKey[key];
     const status = loading
       ? `<span class="badge badge-yellow" style="animation:tpulse .6s ease infinite alternate">Đang tải…</span>`
@@ -3200,31 +3475,36 @@ function renderAssignRaw() {
         <button class="btn ${ok ? 'btn-secondary' : 'btn-primary'} btn-sm" onclick="fetchApi('${key}')" ${loading ? 'disabled' : ''}>${ico('import', 12)} ${ok ? 'Nhận lại' : 'Nhận dữ liệu'}</button>
       </div>
       ${ok
-        ? `<div class="table-wrap" style="max-height:240px;overflow:auto">${bodyHTML}</div>
+        ? `${wideNote}
+           <div class="table-wrap" style="max-height:240px;overflow:auto">${bodyHTML}</div>
            <div style="padding:7px 14px;border-top:1px solid var(--border);font-size:11px;color:var(--text-muted)">${footNote}</div>`
         : `<div style="padding:30px;text-align:center;color:var(--text-subtle);font-size:12px">${loading ? 'Đang kéo dữ liệu từ endpoint…' : 'Bấm “Nhận dữ liệu” để tải danh sách từ ERP/WMS về xem trước khi đối chiếu'}</div>`}
     </div>`;
   };
 
   // API 1 — danh sách tồn kho thô
-  const t1 = `<table><thead style="position:sticky;top:0;background:var(--surface2);z-index:5"><tr><th>SKU</th><th>Tên hàng</th><th>LOT</th><th style="text-align:right">Tồn kho</th></tr></thead><tbody>
+  const t1 = `<table class="assign-data-table"><thead style="position:sticky;top:0;background:var(--surface2);z-index:5"><tr><th>SKU</th><th>Tên hàng</th><th>LOT</th><th style="text-align:right">Tồn kho</th></tr></thead><tbody>
     ${BATCH.skus.map(s => `<tr><td class="text-mono" style="font-size:12px">${s.sku}</td><td style="font-size:12px">${s.name}</td><td class="text-mono" style="font-size:11px;color:var(--text-muted)">${s.lot}</td><td class="text-mono" style="text-align:right;font-weight:600">${s.stock}</td></tr>`).join('')}
   </tbody></table>`;
   const sumStock = BATCH.skus.reduce((a, s) => a + s.stock, 0);
 
   // API 2 — danh sách kế hoạch thô (cột cửa hàng động, cuộn ngang)
-  const t2 = `<table><thead style="position:sticky;top:0;background:var(--surface2);z-index:5"><tr>
+  const t2Min = Math.max(620, 150 + STORE_BINS.length * 72 + 80);
+  const t2 = `<table class="assign-data-table${wideStores ? ' wide' : ''}" style="min-width:${t2Min}px"><thead style="position:sticky;top:0;background:var(--surface2);z-index:5"><tr>
       <th style="position:sticky;left:0;background:var(--surface2);z-index:6">SKU</th>
       ${STORE_BINS.map(b => `<th class="text-mono" style="text-align:right;font-size:10px" title="${b.store}">${b.code}</th>`).join('')}
       <th style="text-align:right">Tổng</th></tr></thead><tbody>
     ${BATCH.skus.map(s => `<tr><td class="text-mono" style="font-size:12px;position:sticky;left:0;background:var(--surface);z-index:4">${s.sku}</td>${s.plan.map(q => `<td class="text-mono" style="text-align:right;font-size:11px;color:var(--text-muted)">${q}</td>`).join('')}<td class="text-mono" style="text-align:right;font-weight:600">${s.plan.reduce((a, b) => a + b, 0)}</td></tr>`).join('')}
   </tbody></table>`;
+  const wideNote = wideStores
+    ? `<div class="assign-raw-note">${ico('layout', 14)} <span><b>Dữ liệu kế hoạch có ${STORE_BINS.length} cửa hàng.</b> Bảng API 2 chuyển sang full-width, cột SKU được ghim bên trái và phần cửa hàng cuộn ngang. Quản lý chỉ cần xem cảnh báo/đối chiếu trước, mở bảng rộng khi cần kiểm tra chi tiết.</span></div>`
+    : '';
 
   el.innerHTML = `
     ${_mapped ? `<div style="display:flex;justify-content:flex-end;margin-bottom:8px"><a onclick="toggleRawView()" style="color:var(--accent);cursor:pointer;font-size:12px">▲ Thu gọn dữ liệu gốc</a></div>` : ''}
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:12px">
+    <div class="assign-raw-grid${wideStores ? ' wide' : ''}">
       ${panel('api1', 'API 1', 'Hàng tiếp nhận', 'Tồn kho theo SKU · nguồn ERP/WMS', t1, `${BATCH.skus.length} SKU · tổng tồn ${sumStock.toLocaleString()} đơn vị`)}
-      ${panel('api2', 'API 2', 'Kế hoạch phân phối', `Số lượng yêu cầu theo ${STORE_BINS.length} cửa hàng`, t2, `${BATCH.skus.length} SKU × ${STORE_BINS.length} cửa hàng · tổng yêu cầu ${BATCH_TOTALS.totalUnits.toLocaleString()} đơn vị`)}
+      ${panel('api2', 'API 2', 'Kế hoạch phân phối', `Số lượng yêu cầu theo ${STORE_BINS.length} cửa hàng`, t2, `${BATCH.skus.length} SKU × ${STORE_BINS.length} cửa hàng · tổng yêu cầu ${BATCH_TOTALS.totalUnits.toLocaleString()} đơn vị`, wideNote)}
     </div>
     ${!_mapped ? `<div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;flex-wrap:wrap">
       <span style="font-size:12px;color:var(--text-muted)">${both ? 'Kiểm tra 2 danh sách trên — đối chiếu xong mới có bảng gán để duyệt' : 'Nhận đủ 2 nguồn để đối chiếu'}</span>
@@ -3271,6 +3551,14 @@ function renderAssignScreen() {
 
   _updateFilterBtnCounts(nOk, nShort, nSurplus);
   _updateStickyBar(nNeedAction);
+  const hint = document.getElementById('assign-scale-hint');
+  if (hint) {
+    const wideStores = STORE_BINS.length > 8;
+    hint.classList.toggle('show', wideStores);
+    hint.innerHTML = wideStores
+      ? `${ico('layout', 15)} <span><b>${STORE_BINS.length} cửa hàng = bảng rộng.</b> Cột SKU được ghim, phần cửa hàng cuộn ngang. Dùng bộ lọc “Thiếu hàng” trước để xử lý quyết định quan trọng, không cần đọc toàn bộ ma trận ngay từ đầu.</span>`
+      : '';
+  }
   renderAssignTable();
 }
 
@@ -3703,6 +3991,7 @@ function renderOpSpeed() {
 let _opExceptions = [];
 let _opFeed = [];
 let _opView = 'map';          // 'map' | 'list'
+let _opZoneFilter = 'attention'; // attention | all | issue | unstaffed | active
 let _opMapZoom = null;        // null = tổng quan các khu · 'ZA' = drill-down xem kệ của 1 khu
 let _opStage = 'idle';        // 'idle'=chờ đủ NV các khu · 'await-sku'=chờ quét SKU · 'putting'=đèn sáng, đang bỏ
 let _opStepMs = 0;            // đếm ngược cho auto-driver (chế độ giám sát)
@@ -4247,15 +4536,42 @@ function renderOpProgress() {
   document.getElementById('op-progress-text').textContent = `${done} / ${total} SKU`;
 }
 
-// Ghim / bỏ ghim khu đang xem chi tiết (bỏ ghim = tự bám theo khu đang có hoạt động)
-function opMapZoom(zoneId) { _opMapZoom = (_opMapZoom === zoneId) ? null : zoneId; renderOpMap(); }
+// Mở chi tiết một khu; quay lại overview bằng opMapBack()
+function opMapZoom(zoneId) { _opMapZoom = zoneId; renderOpMap(); }
+function opMapBack() { _opMapZoom = null; renderOpMap(); }
+function opSetZoneFilter(filter) { _opZoneFilter = filter; renderOpMap(); }
 
-// Khu đang được xem chi tiết: ưu tiên khu đã ghim → khu đang có NV bỏ hàng → khu có đèn sáng → khu đầu
+function _opZoneMeta(z, cur, putting) {
+  const zs = _opZones.find(x => x.id === z.id);
+  const zbins = cur ? cur.bins.filter(b => b.zoneId === z.id) : [];
+  const nOn = putting ? zbins.filter(b => b.status === 'on').length : 0;
+  const nErr = zbins.filter(b => b.status === 'error').length + _opExceptions.filter(e => e.zone === z.name).length;
+  const nDone = zbins.filter(b => b.status !== 'pending' && b.status !== 'on').length;
+  const pct = zs && zs.totalUnits ? Math.round(zs.units / zs.totalUnits * 100) : 0;
+  const noWorker = !!(zs && !zs.worker);
+  const active = !!(nOn || (zs && zs.activeAddr));
+  const attention = !!(nErr || active || noWorker);
+  const rank = nErr ? 0 : active ? 1 : noWorker ? 2 : pct < 100 ? 3 : 4;
+  return { z, zs, zbins, nOn, nErr, nDone, pct, noWorker, active, attention, rank };
+}
+function _opZoneMatchesFilter(m) {
+  if (_opZoneFilter === 'all') return true;
+  if (_opZoneFilter === 'issue') return m.nErr > 0;
+  if (_opZoneFilter === 'unstaffed') return m.noWorker;
+  if (_opZoneFilter === 'active') return m.active;
+  return m.attention;
+}
+
+// Khu gợi ý để ưu tiên/auto-focus khi cần, nhưng không tự mở chi tiết.
 function _opMapFocusZone(cur) {
   if (_opMapZoom) { const z = layoutZones.find(x => x.id === _opMapZoom); if (z) return z; }
   const act = _opZones.find(z => z.activeAddr);
   if (act) { const z = layoutZones.find(x => x.id === act.id); if (z) return z; }
   if (cur) { const b = cur.bins.find(x => x.status === 'on'); if (b) { const z = layoutZones.find(x => x.id === b.zoneId); if (z) return z; } }
+  const exc = _opExceptions[0];
+  if (exc) { const z = layoutZones.find(x => x.name === exc.zone); if (z) return z; }
+  const missingWorker = _opZones.find(z => !z.worker);
+  if (missingWorker) { const z = layoutZones.find(x => x.id === missingWorker.id); if (z) return z; }
   return layoutZones[0];
 }
 
@@ -4270,36 +4586,75 @@ function renderOpMap() {
   const manual = !_opAuto && canEdit('operation');
   const putting = _opStage === 'putting' && cur;
 
-  // ── CẤP 1: dải thẻ khu (scale với mọi số khu — auto-fill grid, không vẽ phẳng cả kho) ──
-  const focus = _opMapFocusZone(cur);
-  const zoneCards = layoutZones.map(z => {
-    const zs = _opZones.find(x => x.id === z.id);
-    const zbins = putting ? cur.bins.filter(b => b.zoneId === z.id) : [];
-    const nOn = zbins.filter(b => b.status === 'on').length;
-    const nErr = zbins.filter(b => b.status === 'error').length;
-    const pct = zs && zs.totalUnits ? Math.round(zs.units / zs.totalUnits * 100) : 0;
-    const sel = focus && focus.id === z.id;
-    const cls = 'opz-card' + (sel ? ' sel' : '') + (nOn ? ' lit' : '');
+  // ── CẤP 1: dải thẻ khu thu nhỏ. Click một khu -> thay bằng màn chi tiết khu đó.
+  const detailMode = !!_opMapZoom;
+  const focus = detailMode
+    ? (layoutZones.find(x => x.id === _opMapZoom) || layoutZones[0])
+    : _opMapFocusZone(cur);
+  const allZoneMeta = layoutZones.map(z => _opZoneMeta(z, cur, putting));
+  const counts = {
+    all: allZoneMeta.length,
+    attention: allZoneMeta.filter(m => m.attention).length,
+    issue: allZoneMeta.filter(m => m.nErr > 0).length,
+    unstaffed: allZoneMeta.filter(m => m.noWorker).length,
+    active: allZoneMeta.filter(m => m.active).length,
+  };
+  let visibleMeta = allZoneMeta.filter(_opZoneMatchesFilter);
+  if (!visibleMeta.length) visibleMeta = allZoneMeta;
+  visibleMeta = [...visibleMeta].sort((a, b) => a.rank - b.rank || a.z.name.localeCompare(b.z.name, 'vi'));
+  if (!detailMode && focus && !visibleMeta.some(m => m.z.id === focus.id)) {
+    const pinned = allZoneMeta.find(m => m.z.id === focus.id);
+    if (pinned) visibleMeta.unshift(pinned);
+  }
+  const visibleIds = new Set(visibleMeta.map(m => m.z.id));
+  const hiddenCount = Math.max(0, allZoneMeta.length - visibleIds.size);
+  const compactMode = allZoneMeta.length > 3;
+  const filterBtn = (key, label, n) => `<button class="opz-filter${_opZoneFilter === key ? ' active' : ''}" onclick="opSetZoneFilter('${key}')">${label}${n !== undefined ? ` <span class="text-mono">${n}</span>` : ''}</button>`;
+  const zoneToolbar = `<div class="opz-toolbar">
+    <div><div class="opz-toolbar-title">Khu vực vận hành</div><div class="opz-toolbar-sub">${compactMode ? 'Nhiều khu: thu nhỏ để thấy toàn cảnh, bấm một khu để phóng to chi tiết.' : 'Mặc định ưu tiên khu cần xử lý, không bắt quản lý đọc toàn bộ kho.'}</div></div>
+    <div class="opz-filters">
+      ${filterBtn('attention', 'Cần xử lý', counts.attention)}
+      ${filterBtn('issue', 'Sự cố', counts.issue)}
+      ${filterBtn('unstaffed', 'Chưa có NV', counts.unstaffed)}
+      ${filterBtn('active', 'Đang hoạt động', counts.active)}
+      ${filterBtn('all', 'Tất cả', counts.all)}
+    </div>
+  </div>`;
+  const filterNote = hiddenCount
+    ? `<div class="opz-filter-note">Đang ẩn ${hiddenCount} khu ổn định. Chọn “Tất cả” để xem toàn bộ khu vực.</div>`
+    : '';
+  const zoneCards = visibleMeta.map(m => {
+    const z = m.z, zs = m.zs;
+    const sel = detailMode && focus && focus.id === z.id;
+    const cls = 'opz-card' + (compactMode ? ' compact' : '') + (sel ? ' sel' : '') + (m.nOn ? ' lit' : '') + (m.nErr ? ' issue' : '') + (m.noWorker ? ' no-worker' : '');
     const wk = zs && zs.worker
       ? `<span style="color:var(--text)">${zs.worker.name}</span>${zs.activeAddr ? ` <span style="color:var(--light-on)">· đang bỏ ${zs.activeAddr}</span>` : ''}`
       : `<span style="color:var(--yellow)">chưa có NV</span>`;
-    const state = nErr ? `<span style="color:var(--red)">${nErr} đèn lỗi</span>`
-      : nOn ? `<span style="color:var(--light-on)">${nOn} đèn sáng</span>`
-      : pct >= 100 ? `<span style="color:var(--green)">hoàn tất</span>`
+    const statusText = m.nErr ? `${m.nErr} sự cố` : m.nOn ? `${m.nOn} sáng` : m.noWorker ? 'Chưa NV' : m.pct >= 100 ? 'Xong' : 'Chờ';
+    const statusCls = m.nErr ? 'issue' : m.nOn ? 'active' : m.noWorker ? 'no-worker' : m.pct >= 100 ? 'done' : '';
+    const state = m.nErr ? `<span style="color:var(--red)">${m.nErr} sự cố</span>`
+      : m.nOn ? `<span style="color:var(--light-on)">${m.nOn} đèn sáng</span>`
+      : m.pct >= 100 ? `<span style="color:var(--green)">hoàn tất</span>`
       : `<span style="color:var(--text-subtle)">chờ</span>`;
-    return `<div class="${cls}" onclick="opMapZoom('${z.id}')" title="${sel && _opMapZoom ? 'Bấm để bỏ ghim (tự bám theo hoạt động)' : 'Bấm để xem chi tiết ' + z.name}">
+    const zoneLabel = compactMode ? z.name.replace('Khu vực', 'Khu') : z.name;
+    const unitsText = `${zs ? zs.units : 0}/${zs ? zs.totalUnits : 0}`;
+    const workerShort = zs && zs.worker ? zs.worker.code : 'Chưa NV';
+    const compactBody = `<div class="opz-mini-row"><span class="opz-mini-status ${statusCls}">${statusText}</span><span class="text-mono">${m.pct}%</span></div>
+      <div class="progress-bar" style="height:4px;margin-top:7px"><div class="progress-fill green" style="width:${m.pct}%"></div></div>
+      <div class="opz-mini-row"><span>${workerShort}</span><span class="text-mono">${unitsText}</span></div>`;
+    const fullBody = `<div class="opz-full-line" style="font-size:11px;color:var(--text-muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${wk}</div>
+      <div class="opz-full-line" style="display:flex;align-items:center;gap:8px;margin-top:7px">
+        <div class="progress-bar" style="flex:1;height:5px"><div class="progress-fill green" style="width:${m.pct}%"></div></div>
+        <span class="text-mono" style="font-size:10px;color:var(--text-muted)">${unitsText}</span>
+      </div>
+      <div class="opz-full-line" style="font-size:11px;margin-top:5px">${state}</div>`;
+    return `<div class="${cls}" onclick="opMapZoom('${z.id}')" title="Bấm để xem chi tiết ${z.name}">
       <div style="display:flex;align-items:center;gap:6px">
         <span style="width:9px;height:9px;border-radius:50%;background:${z.color};flex-shrink:0"></span>
-        <b style="font-size:12px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${z.name}</b>
-        ${sel && _opMapZoom ? '<span style="font-size:9px;color:var(--accent);font-weight:700;letter-spacing:.5px">GHIM</span>' : ''}
+        <b style="font-size:12px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${zoneLabel}</b>
         <span class="text-mono" style="font-size:10px;color:var(--text-subtle)">${z.controller || ''}</span>
       </div>
-      <div style="font-size:11px;color:var(--text-muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${wk}</div>
-      <div style="display:flex;align-items:center;gap:8px;margin-top:7px">
-        <div class="progress-bar" style="flex:1;height:5px"><div class="progress-fill green" style="width:${pct}%"></div></div>
-        <span class="text-mono" style="font-size:10px;color:var(--text-muted)">${zs ? zs.units : 0}/${zs ? zs.totalUnits : 0}</span>
-      </div>
-      <div style="font-size:11px;margin-top:5px">${state}</div>
+      ${compactMode ? compactBody : fullBody}
     </div>`;
   }).join('');
 
@@ -4321,7 +4676,7 @@ function renderOpMap() {
     return `<div class="cubby ${raw}${active}"${click} title="Đèn ${addr} · Cửa hàng ${code} · ${qty ?? '—'} đơn vị${tip}"><div class="led"></div><div class="cb-store">${code}</div><div class="cb-qty">${qty ?? ''}</div>${ic}</div>`;
   };
   let zoneDetail = '';
-  if (focus) {
+  if (detailMode && focus) {
     const z = focus;
     const racks = z.shelves.map(s => {
       const levels = s.floors.map(f =>
@@ -4332,15 +4687,20 @@ function renderOpMap() {
     }).join('');
     const zs = _opZones.find(x => x.id === z.id);
     const wkTag = zs ? (zs.worker ? `<span class="text-sm" style="color:${z.color};font-weight:600">· ${zs.worker.name}${zs.activeAddr ? ' (đang bỏ)' : ''}</span>` : `<span class="text-sm" style="color:var(--yellow)">· chưa có NV</span>`) : (z.controller ? `<span class="text-muted text-sm">· ${z.controller}</span>` : '');
-    const pinTag = _opMapZoom
-      ? `<span style="font-size:11px;color:var(--accent)">Đã ghim — <a onclick="opMapZoom('${z.id}')" style="cursor:pointer;text-decoration:underline">bỏ ghim</a></span>`
-      : `<span style="font-size:11px;color:var(--text-subtle)">Tự bám theo khu đang có hoạt động — bấm thẻ khu để ghim</span>`;
-    zoneDetail = `<div style="margin-top:4px">
-      <div style="display:flex;align-items:center;gap:7px;margin-bottom:10px;flex-wrap:wrap"><span style="width:9px;height:9px;border-radius:50%;background:${z.color}"></span><b style="font-size:13px">${z.name}</b>${wkTag}<span style="flex:1"></span>${pinTag}</div>
+    zoneDetail = `<div class="opz-detail-zoom">
+      <div class="opz-detail-head">
+        <div>
+          <div class="opz-detail-title"><span style="width:10px;height:10px;border-radius:50%;background:${z.color}"></span>Chi tiết ${z.name} ${wkTag}</div>
+          <div class="opz-detail-sub">Đang xem riêng khu này. Quay lại tổng quan để chọn khu khác.</div>
+        </div>
+        <button class="opz-back" onclick="opMapBack()">← Tổng quan khu vực</button>
+      </div>
       <div class="rack-aisle">${racks}</div>
     </div>`;
   }
-  const zonesHTML = `<div class="opz-strip">${zoneCards}</div>${zoneDetail}`;
+  const zonesHTML = detailMode
+    ? zoneDetail
+    : `${zoneToolbar}${filterNote}<div class="opz-strip${compactMode ? ' compact' : ''}">${zoneCards}</div>`;
   const doneBins = cur ? cur.bins.filter(b => b.status !== 'pending' && b.status !== 'on').length : 0;
   const totalBins = cur ? cur.bins.length : 0;
   const binPct = totalBins ? Math.round(doneBins / totalBins * 100) : 0;
@@ -4379,7 +4739,7 @@ function renderOpMap() {
       </div>
     </div>
     ${header}
-    <div style="font-size:11px;color:var(--text-subtle);margin-bottom:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="Thẻ khu: bấm để ghim xem chi tiết. Kệ nhìn ngang theo tầng — ô = ngăn, số = lượng cần bỏ, chữ = mã cửa hàng, viền xanh = đèn NV đang bỏ, ô gạch mờ = ngăn hàng khác. Bấm vào đèn sáng = NV nhấn nút xác nhận trên module.">Bấm thẻ khu để ghim chi tiết · số = lượng cần bỏ · chữ = mã cửa hàng · bấm đèn sáng = nhấn nút xác nhận trên module</div>
+    <div style="font-size:11px;color:var(--text-subtle);margin-bottom:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="Thẻ khu: bấm để mở chi tiết khu. Kệ nhìn ngang theo tầng — ô = ngăn, số = lượng cần bỏ, chữ = mã cửa hàng, viền xanh = đèn NV đang bỏ, ô gạch mờ = ngăn hàng khác. Bấm vào đèn sáng = NV nhấn nút xác nhận trên module.">Bấm một khu để xem chi tiết · số = lượng cần bỏ · chữ = mã cửa hàng · bấm đèn sáng = nhấn nút xác nhận trên module</div>
     ${zonesHTML}
   </div>`;
 }
